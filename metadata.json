@@ -1,0 +1,7 @@
+{
+  "name": "KSD COMMERCER",
+  "description": "Système d'exploitation intelligent pour boutique : gestion de stock prédictive, vision par ordinateur, analyse de prix IA et assistant business.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

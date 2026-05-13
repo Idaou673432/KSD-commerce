@@ -1,0 +1,125 @@
+{
+  "entities": {
+    "personnel": {
+      "title": "Personnel",
+      "description": "Store employees and their roles",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nom": { "type": "string" },
+        "role": { "type": "string" },
+        "ventesMois": { "type": "number" },
+        "statut": { "type": "string" }
+      },
+      "required": ["id", "nom", "role"]
+    },
+    "client": {
+      "title": "Client",
+      "description": "Store client information",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nom": { "type": "string" },
+        "telephone": { "type": "string" },
+        "pointsFidelite": { "type": "number" },
+        "derniereVisite": { "type": "string" },
+        "statut": { "type": "string" }
+      },
+      "required": ["id", "nom"]
+    },
+    "produit": {
+      "title": "Produit",
+      "description": "Store inventory products",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nom": { "type": "string" },
+        "categorie": { "type": "string" },
+        "prixAchat": { "type": "number" },
+        "prixVente": { "type": "number" },
+        "stockActuel": { "type": "number" },
+        "stockMin": { "type": "number" },
+        "unite": { "type": "string" }
+      },
+      "required": ["id", "nom", "prixVente"]
+    },
+    "vente": {
+      "title": "Vente",
+      "description": "Store sales transactions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "produits": { "type": "array" },
+        "total": { "type": "number" },
+        "clientNom": { "type": "string" },
+        "methodePaiement": { "type": "string" }
+      },
+      "required": ["id", "date", "total"]
+    },
+    "facture": {
+      "title": "Facture",
+      "description": "Store purchase invoices",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fournisseur": { "type": "string" },
+        "montant": { "type": "number" },
+        "date": { "type": "string" },
+        "statut": { "type": "string" }
+      },
+      "required": ["id", "fournisseur", "montant"]
+    },
+    "debt": {
+      "title": "Dette",
+      "description": "Store customer debts",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "clientNom": { "type": "string" },
+        "montantRestant": { "type": "number" },
+        "statut": { "type": "string" }
+      },
+      "required": ["id", "clientNom", "montantRestant"]
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Application settings",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string" },
+        "appPassword": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "personnel": {
+      "schema": { "$ref": "#/entities/personnel" },
+      "description": "Employees collection"
+    },
+    "clients": {
+      "schema": { "$ref": "#/entities/client" },
+      "description": "Clients collection"
+    },
+    "produits": {
+      "schema": { "$ref": "#/entities/produit" },
+      "description": "Inventory products collection"
+    },
+    "ventes": {
+      "schema": { "$ref": "#/entities/vente" },
+      "description": "Sales collection"
+    },
+    "factures": {
+      "schema": { "$ref": "#/entities/facture" },
+      "description": "Purchases invoices collection"
+    },
+    "debts": {
+      "schema": { "$ref": "#/entities/debt" },
+      "description": "Customer debts collection"
+    },
+    "settings": {
+      "schema": { "$ref": "#/entities/settings" },
+      "description": "Global app settings document"
+    }
+  }
+}

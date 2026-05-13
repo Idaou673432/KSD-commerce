@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128;
+    }
+
+    // Allow read/write for now since we haven't implemented roles yet
+    // In a real app, we would restrict this to authenticated users
+    match /personnel/{id} {
+      allow read, write: if true;
+    }
+    match /clients/{id} {
+      allow read, write: if true;
+    }
+    match /produits/{id} {
+      allow read, write: if true;
+    }
+    match /ventes/{id} {
+      allow read, write: if true;
+    }
+    match /factures/{id} {
+      allow read, write: if true;
+    }
+    match /debts/{id} {
+      allow read, write: if true;
+    }
+    match /settings/{id} {
+      allow read, write: if true;
+    }
+  }
+}
